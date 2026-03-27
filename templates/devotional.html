@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Devotional Places - Yatra</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="/index">✈️ Yatra</a>
+    <div>
+      <a href="/index"      class="btn btn-light me-2">🏠 Home</a>
+      <a href="/states"     class="btn btn-light me-2">🗺️ States</a>
+      <a href="/devotional" class="btn btn-light me-2 active-btn">🙏 Devotional</a>
+      <a href="/seasonal"   class="btn btn-light me-2">🌄 Seasonal</a>
+      <a href="/bucket"     class="btn btn-light me-2">❤️ Bucket</a>
+      <a href="/profile"    class="btn btn-light">👤 Profile</a>
+    </div>
+  </div>
+</nav>
+
+<!-- CONTENT -->
+<div class="container mt-4">
+    <h2 class="mb-4">🙏 Devotional Places</h2>
+
+    <div class="row g-4">
+        {% for p in places %}
+        <div class="col-md-4">
+            <div class="card shadow overflow-hidden">
+
+                <!-- IMAGE -->
+                {% if p.image %}
+                <img src="{{ url_for('static', filename='images/' + p.image) }}"
+                     alt="{{ p.name }}"
+                     style="width:100%; height:200px; object-fit:cover; display:block;"
+                     onerror="this.src='https://placehold.co/400x200?text={{ p.name }}'">
+                {% else %}
+                <div style="width:100%; height:200px; background:linear-gradient(135deg,#1e3c72,#2a5298);
+                            display:flex; align-items:center; justify-content:center; font-size:4rem;">
+                    🙏
+                </div>
+                {% endif %}
+
+                <div class="p-3">
+                    <h5>{{ p.name }}</h5>
+                    <p class="text-muted mb-1">📍 {{ p.state }}</p>
+                    <span class="badge bg-secondary mb-3">{{ p.importance }}</span><br>
+                    <a href="/add/{{ p.id }}" class="btn btn-danger btn-sm">❤️ Add to Bucket</a>
+                    {% if p.description %}
+                    <p class="text-secondary small mb-3">{{ p.description }}</p>
+                    {% endif %}
+                    
+                </div>
+
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+</body>
+</html>

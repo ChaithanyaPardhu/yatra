@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Yatra Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="/index">✈️ Yatra</a>
+    <div>
+      <a href="/index"      class="btn btn-light me-2 {% if request.path == '/index' %}active-btn{% endif %}">🏠 Home</a>
+      <a href="/states"     class="btn btn-light me-2 {% if request.path.startswith('/state') %}active-btn{% endif %}">🗺️ States</a>
+      <a href="/devotional" class="btn btn-light me-2 {% if request.path == '/devotional' %}active-btn{% endif %}">🙏 Devotional</a>
+      <a href="/seasonal"   class="btn btn-light me-2 {% if request.path == '/seasonal' %}active-btn{% endif %}">🌄 Seasonal</a>
+      <a href="/bucket"     class="btn btn-light me-2 {% if request.path == '/bucket' %}active-btn{% endif %}">❤️ Bucket</a>
+      <a href="/profile"    class="btn btn-light    {% if request.path == '/profile' %}active-btn{% endif %}">👤 Profile</a>
+    </div>
+  </div>
+</nav>
+
+<!-- WELCOME -->
+<div class="container mt-4">
+    <h3>Welcome, {{ current_user.username }} 👋</h3>
+    <p class="text-muted">Where would you like to explore today?</p>
+</div>
+
+<!-- TOUR TYPES -->
+<div class="container mt-3">
+    <div class="row text-center g-4">
+
+        <div class="col-md-6">
+            <a href="/devotional" class="text-decoration-none">
+                <div class="card shadow p-5">
+                    <h2>🙏</h2>
+                    <h4 class="mt-2">Devotional Tours</h4>
+                    <p class="text-muted mb-0">Explore temples & spiritual places across India</p>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-6">
+            <a href="/seasonal" class="text-decoration-none">
+                <div class="card shadow p-5">
+                    <h2>🌄</h2>
+                    <h4 class="mt-2">Seasonal Tours</h4>
+                    <p class="text-muted mb-0">Enjoy trips based on the best seasons</p>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-6">
+            <a href="/states" class="text-decoration-none">
+                <div class="card shadow p-5">
+                    <h2>🗺️</h2>
+                    <h4 class="mt-2">Browse by State</h4>
+                    <p class="text-muted mb-0">Discover destinations state by state</p>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-6">
+            <a href="/bucket" class="text-decoration-none">
+                <div class="card shadow p-5">
+                    <h2>❤️</h2>
+                    <h4 class="mt-2">My Bucket List</h4>
+                    <p class="text-muted mb-0">View your saved places</p>
+                </div>
+            </a>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
